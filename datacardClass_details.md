@@ -6,9 +6,9 @@ The `datacardClass` and `systematicsClass` in this code is responsible for creat
 
 The final mass parameterization, for the narrow width approximation, is built from efficiency, resolution, and a 2D conditional template:
 
-```math
+$$
 P(m_{2l2q}, \mathcal{D}_{bkg}^{kin}) = \epsilon(m_{2l2q}^{gen}) \times \mathcal{R}(m_{2l2q} | m_{2l2q}^{gen}) \times \mathcal{D}_{bkg}^{kin}(m_{2l2q})
-```
+$$
 
 - **Efficiency and resolution** are obtained from full simulation.
 - The **2D conditional** is built from $M_{2l2q}$ and $\mathcal{D}_{Zjj}$.
