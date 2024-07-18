@@ -1,10 +1,46 @@
 # General
 
+Shifting to EL9
+
+```bash
+cd /afs/cern.ch/work/r/rasharma/h2l2Q/EL7_Container/Limit_Extraction_FW/CMSSW_14_1_0_pre4/src/2l2Q_limitSettingTool
+cmsenv
+```
+
+# 18 July 2024
+
+```bash
+python3 makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050  -s dc --log-level info -a test --BinStatUnc 0  -howToBlind '-t -1' -setParameterRanges r=0,5:CMS_Vtagging=-2,2:CMS_eff_e=-2,2:CMS_eff_m=-2,2  -signalStrength 1 -sanityCheck
+python3 makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050  -s all --log-level info -a test --BinStatUnc 0  -howToBlind '-t -1' -setParameterRanges r=0,5:CMS_Vtagging=-2,2:CMS_eff_e=-2,2:CMS_eff_m=-2,2  -signalStrength 1 -sanityCheck
+python3 makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050  -s fs --log-level info -a test --BinStatUnc 0  -howToBlind '-t -1' -setParameterRanges r=0,5:CMS_Vtagging=-2,2:CMS_eff_e=-2,2:CMS_eff_m=-2,2  -signalStrength 1 -sanityCheck
+```
+
+# Before 18 July 2024
+
 ```bash
 cd /afs/cern.ch/work/r/rasharma/h2l2Q/EL7_Container/Limit_Extraction_FW/CMSSW_11_3_4/src/2l2Q_limitSettingTool
 # To switch to container of el7
 cmssw-el7
 cmsenv
+```
+
+
+
+# 4 July 2024
+
+```bash
+python makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050  -s dc --log-level info -a test --BinStatUnc 1  -howToBlind '-t -1' -setParameterRanges r=0,5:CMS_Vtagging=-2,2:CMS_eff_e=-2,2:CMS_eff_m=-2,2  -signalStrength 1 -sanityCheck
+
+python makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050  -s rc --log-level info -a test --BinStatUnc 1  -howToBlind '-t -1' -setParameterRanges r=0,5:CMS_Vtagging=-2,2:CMS_eff_e=-2,2:CMS_eff_m=-2,2  -signalStrength 1
+```
+
+
+# 24 June 2024
+
+```bash
+python makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050  -s dc --log-level info -a test --BinStatUnc 1 -setParameterRanges r=0,2:CMS_scale_J_Abs_2018=-2,2:CMS_zz2l2q_sigMELA_merged=-2,2 -AdditionalFitOptions " --rAbsAcc 0 --rRelAcc 0.0005 " --allDatacard -sanityCheck
+python makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050  -s all --log-level info -a test --BinStatUnc 1 -setParameterRanges r=0,2:CMS_scale_J_Abs_2018=-2,2:CMS_zz2l2q_sigMELA_merged=-2,2 -AdditionalFitOptions " --rAbsAcc 0 --rRelAcc 0.0005 " --allDatacard -sanityCheck
+python makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050  -s fs --log-level info -a test --BinStatUnc 1 -setParameterRanges r=0,2:CMS_scale_J_Abs_2018=-2,2:CMS_zz2l2q_sigMELA_merged=-2,2 -AdditionalFitOptions " --rAbsAcc 0 --rRelAcc 0.0005 " --allDatacard -sanityCheck
 ```
 
 # 14 June 2024
