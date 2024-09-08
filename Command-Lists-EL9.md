@@ -8,6 +8,77 @@ cd /afs/cern.ch/work/r/rasharma/h2l2Q/EL7_Container/Limit_Extraction_FW/CMSSW_11
 
 # Command Lists
 
+# 07 September 2024
+
+
+```bash
+python makeDCsandWSs.py -y 2018 -mi 400 -s dc --log-level info -a main_default_bugFix_noSmooth
+python makeDCsandWSs.py -y 2018 -mi 400 -s all --log-level info -a main_default_bugFix_noSmooth -p -c
+python makeDCsandWSs.py -y 2018 -mi 400 -s plot --log-level info -a main_default_bugFix_noSmooth
+
+python makeDCsandWSs.py -y 2018 -mi 400 -s ri --log-level info -a main_default_bugFix_noSmooth -p -c -ss 1
+python makeDCsandWSs.py -y 2018 -mi 400 -s ri --log-level info -a main_default_bugFix_noSmooth -p -c -ss 2
+python makeDCsandWSs.py -y 2018 -mi 400 -s ri --log-level info -a main_default_bugFix_noSmooth -p -c -ss 3
+```
+
+# 05 September 2024
+
+```bash
+python makeDCsandWSs.py -y 2018 -mi 400 -s dc --log-level info -a main_default_bugFix
+python makeDCsandWSs.py -y 2018 -mi 400 -s all --log-level info -a main_default_bugFix -p -c
+python makeDCsandWSs.py -y 2018 -mi 400 -s plot --log-level info -a main_default_bugFix
+
+python makeDCsandWSs.py -y 2018 -mi 400 -s ri --log-level info -a main_default_bugFix -p -c -ss 1
+python makeDCsandWSs.py -y 2018 -mi 400 -s ri --log-level info -a main_default_bugFix -p -c -ss 2
+python makeDCsandWSs.py -y 2018 -mi 400 -s ri --log-level info -a main_default_bugFix -p -c -ss 3
+```
+
+# 04 September 2024
+
+```bash
+python makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050 -s dc --log-level info -a ReWriteDataCardClass_1
+python makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050 -s cc --log-level info -a ReWriteDataCardClass_1
+python makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050 -s ws --log-level info -a ReWriteDataCardClass_1
+python makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050 -s rc --log-level info -a ReWriteDataCardClass_1 --allDatacard
+python makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050 -s rc --log-level info -a ReWriteDataCardClass_1 --allDatacard -AdditionalFitOptions " --freezeParameters allConstrainedNuisances "
+python makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050 -s rc --log-level info -a ReWriteDataCardClass_1
+python makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050 -s rc --log-level info -a ReWriteDataCardClass_1 -AdditionalFitOptions " --freezeParameters allConstrainedNuisances "
+```
+
+```bash
+python makeDCsandWSs.py -y 2018 -mi 400 -s dc --log-level info -a main_default
+python makeDCsandWSs.py -y 2018 -mi 400 -s cc --log-level info -a main_default -p
+python makeDCsandWSs.py -y 2018 -mi 400 -s ws --log-level info -a main_default -p
+python makeDCsandWSs.py -y 2018 -mi 400 -s rc --log-level info -a main_default -p -c --allDatacard
+python makeDCsandWSs.py -y 2018 -mi 400 -s plot --log-level info -a main_default
+
+python makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050 -s cc --log-level info -a main_BugFix -p
+python makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050 -s ws --log-level info -a main_BugFix -p
+python makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050 -s rc --log-level info -a main_BugFix -p  -howToBlind '-t -1' --allDatacard
+python makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050 -s rc --log-level info -a main_BugFix -p  -howToBlind '-t -1'
+python makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050 -s rc --log-level info -a main_BugFix -p
+```
+
+```bash
+python makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050 -s rc --log-level info -a main_BugFix --allDatacard
+python makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050 -s rc --log-level info -a main_BugFix --allDatacard -AdditionalFitOptions " --freezeParameters allConstrainedNuisances "
+python makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050 -s rc --log-level info -a main_BugFix
+python makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050 -s rc --log-level info -a main_BugFix -AdditionalFitOptions " --freezeParameters allConstrainedNuisances "
+```
+
+
+```bash
+python makeDCsandWSs.py -y 2018 -mi 400 -s dc --log-level info -a ANv9
+python makeDCsandWSs.py -y 2018 -mi 400 -s cc --log-level info -a ANv9 -p
+python makeDCsandWSs.py -y 2018 -mi 400 -s ws --log-level info -a ANv9 -p
+python makeDCsandWSs.py -y 2018 -mi 400 -s rc --log-level info -a ANv9 -p -c --allDatacard
+python makeDCsandWSs.py -y 2018 -mi 400 -s plot --log-level info -a ANv9
+```
+
+```bash
+python makeDCsandWSs.py -y 2018 -mi 400 -s ri  --log-level info -a ANv9_DataCardZjetChangedToANv3_FixFastVertical -c -p -ss 1
+```
+
 # 02 September 2024
 
 ```bash
@@ -92,6 +163,17 @@ python makeDCsandWSs.py -y 2018 -mi 400   -s cc --log-level info -a MAIN_noSmoot
 python makeDCsandWSs.py -y 2018 -mi 400   -s ws --log-level info -a MAIN_noSmooth -p
 python makeDCsandWSs.py -y 2018 -mi 400   -s rc --log-level info -a MAIN_noSmooth -p -c
 python makeDCsandWSs.py -y 2018 -mi 400   -s plot --log-level info -a MAIN_noSmooth
+
+# Main: After bug fix in FastVerticalInterpHistPdf (Without Smooth)
+python makeDCsandWSs.py -y 2018 -mi 400   -s dc --log-level info -a MAIN_noSmooth_BugFix
+python makeDCsandWSs.py -y 2018 -mi 400   -s cc --log-level info -a MAIN_noSmooth_BugFix -p
+python makeDCsandWSs.py -y 2018 -mi 400   -s ws --log-level info -a MAIN_noSmooth_BugFix -p
+python makeDCsandWSs.py -y 2018 -mi 400   -s rc --log-level info -a MAIN_noSmooth_BugFix -p -c
+python makeDCsandWSs.py -y 2018 -mi 400   -s plot --log-level info -a MAIN_noSmooth_BugFix
+
+
+python makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050   -s dc --log-level info -a MAIN_noSmooth_BugFix
+python makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050   -s rc --log-level info -a MAIN_noSmooth_BugFix --allDatacard  -AdditionalFitOptions " --freezeParameters allConstrainedNuisances "
 
 
 # debug_stat_Unc Default (Without Smooth)
