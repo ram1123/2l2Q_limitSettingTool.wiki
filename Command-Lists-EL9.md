@@ -8,6 +8,133 @@ cd /afs/cern.ch/work/r/rasharma/h2l2Q/EL7_Container/Limit_Extraction_FW/CMSSW_11
 
 # Command Lists
 
+## 16 October 2024
+
+python makeDCsandWSs.py -y 2018 -mi 400 --log-level info -a DevUpdateSysFromJialin_Oct16 -s rc -setParameterRanges r=0,20  -c -p
+
+dev/CustomBinsOnly
+python makeDCsandWSs.py -y 2018 -mi 400 --log-level info -a MainBr_CustomBinsOnly_Oct16 -s rc -c -p -setParameterRanges r=0,20
+python makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050 --log-level info -a MainBr_NOCustomBins_Oct16 -s rc -setParameterRanges r=0,20  -c -p
+
+root -l -b -q scripts/PrintWorkspaceToTextFile.C\(\"MainBr_CustomBinsOnly_Oct16\"\)
+root -l -b -q scripts/PrintWorkspaceToTextFile.C\(\"MainBr_NOCustomBins_Oct16\"\)
+
+
+```bash
+python makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050 --log-level info -a MainBr_TempOct16 -s dc --log-level debug
+python makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050 --log-level info -a MainBr_TempOct16 -s ws --allDatacard
+root -l -b -q scripts/PrintWorkspaceToTextFile.C\(\"MainBr_TempOct16\"\)
+
+
+python makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050 --log-level info -a DevUpdateSysFromJialin_Oct16 -s dc  --log-level debug
+python makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050 --log-level info -a DevUpdateSysFromJialin_Oct16 -s ws --allDatacard
+root -l -b -q scripts/PrintWorkspaceToTextFile.C\(\"DevUpdateSysFromJialin_Oct16\"\)
+python makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050 --log-level info -a DevUpdateSysFromJialin_Oct16 -s plot
+```
+
+
+ProcessNormalization::n_exp_binMerged_mumuqq_Merged_mumuqq_Merged_untagged_proc_bkg_vz[ thetaList=(CMS_eff_m,QCDscale_vz,lumi_13TeV_2018,lumi_13TeV_correlated_16_17_18,lumi_13TeV_correlated_17_18,pdf_qqbar) asymmThetaList=(CMS_Vtagging,CMS_scale_J_Abs,CMS_scale_J_Abs_2018,CMS_scale_J_BBEC1,CMS_scale_J_BBEC1_2018,CMS_scale_J_FlavQCD,CMS_scale_J_RelBal,CMS_scale_J_RelSample_2018) otherFactorList=() ] = 241.781
+
+ProcessNormalization::n_exp_binMerged_mumuqq_Merged_mumuqq_Merged_untagged_proc_bkg_vz[ thetaList=(QCDscale_vz,lumi_13TeV_2018,lumi_13TeV_correlated_16_17_18,lumi_13TeV_correlated_17_18,pdf_qqbar,CMS_eff_m) asymmThetaList=(CMS_Vtagging,CMS_scale_J_Abs,CMS_scale_J_Abs_2018,CMS_scale_J_BBEC1,CMS_scale_J_BBEC1_2018,CMS_scale_J_FlavQCD,CMS_scale_J_RelBal,CMS_scale_J_RelSample_2018) otherFactorList=() ] = 511.966
+
+
+## 16 October 2024
+
+
+```bash
+python makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050 --log-level info -a TempOct16 -s dc
+python makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050 --log-level info -a TempOct16 -s cc
+python makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050 --log-level info -a TempOct16 -s ws
+python makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050 --log-level info -a TempOct16 -s rc
+
+root -l -b -q scripts/PrintWorkspaceToTextFile.C\(\"TempOct16\"\)
+
+
+root -l -b -q scripts/PrintWorkspaceToTextFile.C\(\"Temp\"\)
+root -l -b -q scripts/PrintWorkspaceToTextFile.C\(\"TempBin\"\)
+root -l -b -q scripts/PrintWorkspaceToTextFile.C\(\"NewDefault_09Oct2024\"\)
+```
+
+## 09 October 2024
+
+```bash
+git checkout debug_stat_Unc -- makeDCsandWSs.py
+git checkout debug_stat_Unc -- datacardClass.py
+git checkout debug_stat_Unc -- systematicsClass.py
+git checkout debug_stat_Unc -- inputReader.py
+git checkout debug_stat_Unc -- HM_inputs_2018UL
+git checkout debug_stat_Unc -- HM_inputs_2017UL
+git checkout debug_stat_Unc -- HM_inputs_2016UL
+git checkout debug_stat_Unc -- Resolution
+git checkout debug_stat_Unc -- SigEff
+git checkout debug_stat_Unc -- templates1D
+git checkout debug_stat_Unc -- templates2D
+
+
+python makeDCsandWSs.py -y 2018 -mi 400 -s dc --log-level info -a NewDefault_09Oct2024
+python makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050 -s ws --log-level info -a NewDefault_09Oct2024
+
+python makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050 -s dc --log-level info -a Temp --BinStatUnc 0
+python makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050 -s cc --log-level info -a Temp --BinStatUnc 0
+python makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050 -s ws --log-level info -a Temp --BinStatUnc 0
+python makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050 -s rc --log-level info -a Temp --BinStatUnc 0
+
+
+python makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050 -s dc --log-level info -a TempBin --BinStatUnc 1
+
+```
+
+
+# 08 September 2024
+## Debugging
+
+```bash
+python makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050 -s dc --log-level info -a debug_stat_Unc_RemoveZjetMC
+python makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050 -s all --log-level info -a debug_stat_Unc_RemoveZjetMC
+python makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050 -s rc --log-level info -a debug_stat_Unc_RemoveZjetMC  # Fit failed
+python makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050 -s rc --log-level info -a debug_stat_Unc_RemoveZjetMC -setParameterRanges r=0,10   # Fit failed
+python makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050 -s fs --log-level info -a debug_stat_Unc_RemoveZjetMC -setParameterRanges r=0,10
+
+# Trial 2
+python makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050 -s dc --log-level info -a debug_stat_Unc_RemoveZjetMC --BinStatUnc 0
+python makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050 -s all --log-level info -a debug_stat_Unc_RemoveZjetMC --BinStatUnc 0
+python makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050 -s plot --log-level info -a debug_stat_Unc_RemoveZjetMC --BinStatUnc 0
+python makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050 -s rc --log-level info -a debug_stat_Unc_RemoveZjetMC --BinStatUnc 0  # Fit failed
+python makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050 -s rc --log-level info -a debug_stat_Unc_RemoveZjetMC --BinStatUnc 0 -setParameterRanges r=0,10   # Fit failed
+python makeDCsandWSs.py -y 2018 -mi 1000 -mf 1050 -s fs --log-level info -a debug_stat_Unc_RemoveZjetMC --BinStatUnc 0 -setParameterRanges r=0,10
+
+
+root -l -b datacards_HIG_23_001/cards_2018_main_default_bugFix_noSmooth/HCG/1000/hzz2l2q_13TeV_xs.root
+root -l -b datacards_HIG_23_001/cards_2018_debug_stat_Unc_RemoveZjetMC/HCG/1000/hzz2l2q_13TeV_xs.root
+
+vimdiff cards_2018_main_default_bugFix_noSmooth.txt cards_2018_debug_stat_Unc_RemoveZjetMC.txt
+
+code -d datacards_HIG_23_001/cards_2018_main_default_bugFix_noSmooth/HCG/1000/hzz2l2q_13TeV_xs.txt  datacards_HIG_23_001/cards_2018_debug_stat_Unc_RemoveZjetMC/HCG/1000/hzz2l2q_13TeV_xs.txt
+```
+
+## Running
+
+```bash
+python makeDCsandWSs.py -y 2018 -mi 400 -s dc --log-level info -a debug_stat_Unc
+python makeDCsandWSs.py -y 2018 -mi 400 -s all --log-level info -a debug_stat_Unc -p -c
+python makeDCsandWSs.py -y 2018 -mi 400 -s plot --log-level info -a debug_stat_Unc
+
+python makeDCsandWSs.py -y 2018 -mi 400 -s ri --log-level info -a debug_stat_Unc -p -c -ss 1
+python makeDCsandWSs.py -y 2018 -mi 400 -s ri --log-level info -a debug_stat_Unc -p -c -ss 2
+python makeDCsandWSs.py -y 2018 -mi 400 -s ri --log-level info -a debug_stat_Unc -p -c -ss 3
+```
+
+```bash
+python makeDCsandWSs.py -y 2018 -mi 400 -s dc --log-level info -a debug_stat_Unc
+python makeDCsandWSs.py -y 2018 -mi 400 -s all --log-level info -a debug_stat_Unc -p -c
+python makeDCsandWSs.py -y 2018 -mi 400 -s plot --log-level info -a debug_stat_Unc
+
+python makeDCsandWSs.py -y 2018 -mi 400 -s ri --log-level info -a debug_stat_Unc -p -c -ss 1
+python makeDCsandWSs.py -y 2018 -mi 400 -s ri --log-level info -a debug_stat_Unc -p -c -ss 2
+python makeDCsandWSs.py -y 2018 -mi 400 -s ri --log-level info -a debug_stat_Unc -p -c -ss 3
+```
+
+
 # 07 September 2024
 
 
